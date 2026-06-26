@@ -1,0 +1,1203 @@
+/* CSS Reset & Variable Definitions */
+:root {
+  --bg-dark: #0a0f1d;
+  --bg-card: rgba(15, 22, 42, 0.55);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  
+  /* Neon Colors */
+  --neon-cyan: #00f0ff;
+  --neon-green: #39ff14;
+  --neon-red: #ff2a5f;
+  --neon-orange: #ff9f1c;
+  --neon-purple: #bd00ff;
+  
+  /* Fonts */
+  --font-display: 'Outfit', 'Noto Sans KR', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(0, 240, 255, 0.04) 0px, transparent 50%),
+    radial-gradient(at 90% 80%, rgba(189, 0, 255, 0.04) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  padding: 30px 0 15px;
+}
+
+.header-logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+  margin-bottom: 8px;
+}
+
+.main-title {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff 30%, var(--neon-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+/* Glassmorphism Cards */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  padding: 24px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 1단계: 투트랙 탭 */
+.tab-menu {
+  display: flex;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 16px 12px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.tab-btn.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 탭 패널 */
+.tab-panels {
+  margin-bottom: 20px;
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 입력 필드 */
+.input-group-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.input-field label {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.gender-toggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 4px;
+  border: 1px solid var(--border-color);
+  height: 54px;
+}
+
+.gender-toggle input[type="radio"] {
+  display: none;
+}
+
+.gender-toggle label {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  margin-bottom: 0;
+}
+
+.gender-toggle input[type="radio"]:checked + label {
+  background: var(--neon-cyan);
+  color: #000;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+input[type="number"] {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  padding: 14px;
+  height: 54px;
+  outline: none;
+  transition: all 0.25s ease;
+  width: 100%;
+}
+
+input[type="number"]:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+}
+
+.range-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.range-container input[type="number"] {
+  padding-right: 65px;
+}
+
+.range-container .unit {
+  position: absolute;
+  right: 16px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.field-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* 주종별 카운터 */
+.drinks-section {
+  border-top: 1px solid var(--border-color);
+  padding-top: 18px;
+  margin-top: 10px;
+}
+
+.section-title-sm {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.drink-counter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+
+.drink-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.drink-emoji {
+  font-size: 1.8rem;
+}
+
+.drink-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.drink-spec {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-counter {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.btn-counter:active {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(0.92);
+}
+
+.drink-count-input {
+  width: 44px !important;
+  height: 38px !important;
+  text-align: center;
+  border: none !important;
+  background: transparent !important;
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  color: var(--neon-cyan) !important;
+  padding: 0 !important;
+  outline: none !important;
+}
+
+/* 제출 버튼 */
+.btn-submit {
+  width: 100%;
+  height: 60px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  color: #000;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  letter-spacing: 0.02em;
+  animation: pulseSubmit 2s infinite alternate;
+}
+
+@keyframes pulseSubmit {
+  0% { box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
+  100% { box-shadow: 0 0 25px rgba(0, 240, 255, 0.5); }
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0, 240, 255, 0.4);
+}
+
+.btn-submit:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(0, 240, 255, 0.2);
+}
+
+/* 결과 대시보드 구역 */
+.dashboard-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dashboard-area.hidden {
+  display: none;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2단계: 타이머 카드 */
+.result-card {
+  text-align: center;
+}
+
+.timer-title {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.timer-display {
+  font-size: 4rem;
+  font-weight: 800;
+  color: #fff;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+  margin-bottom: 20px;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.timer-display.booster-active {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+}
+
+/* 경고 박스 */
+.alert-box {
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: left;
+  animation: pulseGlow 2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 5px rgba(255, 42, 95, 0.1); }
+  100% { box-shadow: 0 0 15px rgba(255, 42, 95, 0.25); }
+}
+
+.alert-danger {
+  background: rgba(255, 42, 95, 0.1);
+  border: 1px solid var(--neon-red);
+}
+
+.alert-danger .alert-title {
+  color: var(--neon-red);
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.alert-danger .alert-content {
+  font-size: 0.95rem;
+  color: #ffcbd6;
+  line-height: 1.5;
+}
+
+.alert-warning {
+  background: rgba(255, 159, 28, 0.1);
+  border: 1px solid var(--neon-orange);
+}
+
+.alert-warning .alert-title {
+  color: var(--neon-orange);
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.alert-warning .alert-content {
+  font-size: 0.95rem;
+  color: #ffe8cc;
+  line-height: 1.5;
+}
+
+.alert-safe {
+  background: rgba(57, 255, 20, 0.08);
+  border: 1px solid var(--neon-green);
+  animation: none;
+}
+
+.alert-safe .alert-title {
+  color: var(--neon-green);
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.alert-safe .alert-content {
+  font-size: 0.95rem;
+  color: #e2ffd9;
+  line-height: 1.5;
+}
+
+.narrative-box {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 18px;
+  font-size: 1rem;
+  color: #e2e8f0;
+  text-align: left;
+  line-height: 1.7;
+}
+
+.narrative-box span.highlight-white {
+  color: #fff;
+  font-weight: 700;
+}
+
+.narrative-box span.highlight-cyan {
+  color: var(--neon-cyan);
+  font-weight: 700;
+}
+
+.narrative-box span.highlight-red {
+  color: var(--neon-red);
+  font-weight: 700;
+}
+
+.narrative-box p.small-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.06);
+  padding-top: 8px;
+}
+
+/* 3단계: 간 부스터 토글 */
+.booster-card {
+  padding: 20px 24px;
+}
+
+.booster-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.booster-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.booster-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.booster-desc .highlight {
+  color: var(--neon-cyan);
+  font-weight: 500;
+}
+
+/* 토글 스위치 디자인 */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-color);
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #94a3b8;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: rgba(0, 240, 255, 0.2);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+input:checked + .slider:before {
+  background-color: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* 4단계: 식품공학 처방전 */
+.prescription-card {
+  border-color: rgba(189, 0, 255, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(189, 0, 255, 0.1);
+  padding: 28px;
+}
+
+.prescription-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, rgba(189, 0, 255, 0.25), rgba(0, 240, 255, 0.25));
+  border: 1px solid rgba(189, 0, 255, 0.3);
+  color: #e5b3ff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.prescription-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 24px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* 게이지 섹션 */
+.gauge-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.gauge-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gauge-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.gauge-pct {
+  font-weight: 800;
+  font-family: var(--font-display);
+}
+
+.gauge-bar-bg {
+  height: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gauge-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 8px;
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.amino-fill {
+  background: linear-gradient(90deg, #bd00ff, #ff2a5f);
+  box-shadow: 0 0 10px rgba(255, 42, 95, 0.4);
+}
+
+.hydration-fill {
+  background: linear-gradient(90deg, #00f0ff, #0055ff);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.sugar-fill {
+  background: linear-gradient(90deg, #ffd700, #ff9f1c);
+  box-shadow: 0 0 10px rgba(255, 159, 28, 0.4);
+}
+
+.card-divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 24px 0;
+}
+
+/* 처방 추천 및 메커니즘 */
+.food-recommendation {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.rx-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.food-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--neon-green);
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+}
+
+.rx-mechanism {
+  padding: 0 4px;
+}
+
+.rx-mechanism p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+
+/* 5단계: 공식 상세 분석 패널 */
+.formula-card {
+  border-color: rgba(255, 255, 255, 0.05);
+  padding: 28px;
+}
+
+.formula-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.formula-icon {
+  font-size: 1.5rem;
+}
+
+.formula-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.formula-intro {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.formula-details-list {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+  font-family: var(--font-display);
+}
+
+.formula-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 1.0rem;
+}
+
+.formula-step-title {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.formula-step-math {
+  color: #fff;
+  font-family: monospace, Courier, sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  word-break: break-all;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border-left: 3px solid var(--neon-cyan);
+  line-height: 1.5;
+}
+
+.science-note {
+  border-top: 1px dashed var(--border-color);
+  padding-top: 16px;
+  margin-top: 10px;
+}
+
+.science-note strong {
+  font-size: 1.1rem;
+  color: var(--neon-orange);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.science-note p {
+  font-size: 1.0rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  padding: 30px 10px 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-footer p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.disclaimer {
+  color: #64748b !important;
+  line-height: 1.6;
+  text-align: justify;
+  font-size: 0.85rem !important;
+}
+
+/* 커스텀 주종 기능 관련 스타일 */
+.btn-delete {
+  background: transparent;
+  border: none;
+  color: var(--neon-red);
+  cursor: pointer;
+  font-size: 1.3rem;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  margin-left: 8px;
+}
+
+.btn-delete:hover {
+  transform: scale(1.15);
+  opacity: 0.9;
+}
+
+.btn-add-custom {
+  width: 100%;
+  padding: 16px;
+  border: 1px dashed var(--neon-cyan);
+  border-radius: 14px;
+  background: rgba(0, 240, 255, 0.03);
+  color: var(--neon-cyan);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: all 0.25s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-add-custom:hover {
+  background: rgba(0, 240, 255, 0.08);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+}
+
+.custom-drink-form-card {
+  margin-top: 16px;
+  padding: 20px;
+  background: rgba(15, 22, 42, 0.85);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.custom-drink-form-card.hidden {
+  display: none;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-row.half {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.input-field-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-field-sm label {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.input-field-sm input[type="number"] {
+  height: 48px !important;
+  padding: 10px 14px !important;
+  font-size: 1.05rem !important;
+  border-radius: 10px !important;
+}
+
+.custom-drink-form-card input[type="text"] {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  padding: 12px 14px;
+  height: 48px;
+  outline: none;
+  transition: all 0.25s ease;
+  width: 100%;
+}
+
+.custom-drink-form-card input[type="text"]:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn-form-cancel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 1.0rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-form-cancel:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.btn-form-add {
+  background: var(--neon-cyan);
+  border: none;
+  color: #000;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 1.0rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-form-add:hover {
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+/* 처방전 격자 및 분자역학 카드 스타일 */
+.prescription-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 14px;
+}
+
+.rx-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rx-card:hover {
+  border-color: rgba(189, 0, 255, 0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(189, 0, 255, 0.2);
+}
+
+.rx-card-type {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 8px;
+  align-self: flex-start;
+  text-transform: uppercase;
+}
+
+.type-meal {
+  background: rgba(57, 255, 20, 0.08);
+  color: var(--neon-green);
+  border: 1px solid rgba(57, 255, 20, 0.25);
+  text-shadow: 0 0 5px rgba(57, 255, 20, 0.3);
+}
+
+.type-drink {
+  background: rgba(0, 240, 255, 0.08);
+  color: var(--neon-cyan);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  text-shadow: 0 0 5px rgba(0, 240, 255, 0.3);
+}
+
+.type-store {
+  background: rgba(255, 159, 28, 0.08);
+  color: var(--neon-orange);
+  border: 1px solid rgba(255, 159, 28, 0.25);
+  text-shadow: 0 0 5px rgba(255, 159, 28, 0.3);
+}
+
+.type-warning {
+  background: rgba(255, 42, 95, 0.08);
+  color: var(--neon-red);
+  border: 1px solid rgba(255, 42, 95, 0.35);
+  text-shadow: 0 0 5px rgba(255, 42, 95, 0.3);
+  animation: borderPulse 1.5s infinite alternate;
+}
+
+@keyframes borderPulse {
+  0% {
+    border-color: rgba(255, 42, 95, 0.3);
+    box-shadow: 0 0 2px rgba(255, 42, 95, 0.1);
+  }
+  100% {
+    border-color: rgba(255, 42, 95, 0.8);
+    box-shadow: 0 0 8px rgba(255, 42, 95, 0.3);
+  }
+}
+
+.rx-card-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.rx-card-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+  text-align: justify;
+}
+
+/* 개별 음식 먹기 및 상태 배지 관련 스타일 */
+.booster-badge-inactive {
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 8px;
+}
+
+.booster-badge-active {
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  background: rgba(0, 240, 255, 0.15);
+  border: 1px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+  animation: pulseActive 1.5s infinite alternate;
+}
+
+@keyframes pulseActive {
+  0% { box-shadow: 0 0 4px rgba(0, 240, 255, 0.2); }
+  100% { box-shadow: 0 0 12px rgba(0, 240, 255, 0.6); }
+}
+
+.booster-status-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.booster-status-text {
+  font-size: 1.25rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.booster-status-text span {
+  color: var(--neon-cyan);
+}
+
+.btn-booster-cancel {
+  background: rgba(255, 42, 95, 0.1);
+  border: 1px solid rgba(255, 42, 95, 0.3);
+  color: var(--neon-red);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.2s ease;
+  margin-top: 6px;
+}
+
+.btn-booster-cancel:hover {
+  background: rgba(255, 42, 95, 0.2);
+  box-shadow: 0 0 10px rgba(255, 42, 95, 0.3);
+}
+
+.rx-card.active-rx {
+  border-color: var(--neon-cyan) !important;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.2) !important;
+  background: rgba(0, 240, 255, 0.04) !important;
+}
+
+.btn-eat-food {
+  margin-top: auto;
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-eat-food:hover {
+  background: rgba(0, 240, 255, 0.08);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+}
+
+.btn-eat-food.active {
+  background: var(--neon-cyan) !important;
+  color: #000 !important;
+  border-color: var(--neon-cyan) !important;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5) !important;
+}
